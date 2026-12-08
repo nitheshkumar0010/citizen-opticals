@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1d181c;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .bg-pink-glow {
+    background: radial-gradient(
+      ellipse at top right,
+      rgba(255, 209, 225, 0.45) 0%,
+      rgba(255, 245, 248, 0.7) 42%,
+      rgba(255, 255, 255, 1) 100%
+    );
+  }
+
+  .bg-soft-blush {
+    background: linear-gradient(180deg, #ffffff 0%, #fff6f9 50%, #ffffff 100%);
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
